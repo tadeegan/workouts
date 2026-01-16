@@ -1,0 +1,346 @@
+.app {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Workout List Styles */
+.workout-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 40px;
+}
+
+.app-title {
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+  text-align: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.app-subtitle {
+  color: #888;
+  margin-bottom: 40px;
+  font-size: 1.1rem;
+}
+
+.workouts-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.workout-card {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border: 1px solid #333;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.workout-card:hover {
+  transform: translateY(-2px);
+  border-color: #667eea;
+  box-shadow: 0 8px 30px rgba(102, 126, 234, 0.2);
+}
+
+.workout-card-title {
+  font-size: 1.5rem;
+  margin: 0 0 8px 0;
+  color: #fff;
+}
+
+.workout-card-description {
+  color: #aaa;
+  margin: 0 0 16px 0;
+  font-size: 0.95rem;
+}
+
+.workout-card-meta {
+  display: flex;
+  gap: 16px;
+}
+
+.workout-duration,
+.workout-exercises {
+  font-size: 0.85rem;
+  color: #667eea;
+  background: rgba(102, 126, 234, 0.15);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* Workout Timer Styles */
+.workout-timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+}
+
+.back-button {
+  align-self: flex-start;
+  background: transparent;
+  border: none;
+  color: #888;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 8px 0;
+  margin-bottom: 20px;
+}
+
+.back-button:hover {
+  color: #fff;
+}
+
+.workout-title {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+.exercise-counter {
+  color: #888;
+  font-size: 0.9rem;
+  margin-bottom: 30px;
+}
+
+.current-exercise {
+  text-align: center;
+  margin-bottom: 20px;
+  padding: 24px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 16px;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.current-exercise.warning {
+  background: linear-gradient(135deg, #2e1a1a 0%, #3e1616 100%);
+  border: 1px solid #ff6b6b;
+}
+
+.exercise-name {
+  font-size: 1.8rem;
+  margin: 0 0 12px 0;
+  color: #fff;
+}
+
+.exercise-description {
+  color: #aaa;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.timer-display {
+  font-size: 6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  margin: 20px 0;
+  transition: color 0.3s ease;
+}
+
+.timer-display.warning {
+  color: #ff6b6b;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 8px;
+  background: #333;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  border-radius: 4px;
+  transition: width 1s linear;
+}
+
+.progress-bar.warning {
+  background: linear-gradient(90deg, #ff6b6b 0%, #ee5a5a 100%);
+}
+
+.timer-controls {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.primary-button,
+.secondary-button {
+  padding: 16px 32px;
+  font-size: 1.1rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  color: #fff;
+}
+
+.primary-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.secondary-button {
+  background: transparent;
+  border: 2px solid #667eea;
+  color: #667eea;
+}
+
+.secondary-button:hover {
+  background: rgba(102, 126, 234, 0.1);
+}
+
+.start-button {
+  padding: 20px 48px;
+  font-size: 1.3rem;
+}
+
+.workout-progress {
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.progress-label {
+  color: #888;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.total-progress-bar-container {
+  width: 100%;
+  height: 4px;
+  background: #333;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.total-progress-bar {
+  height: 100%;
+  background: #4a5568;
+  border-radius: 2px;
+  transition: width 1s linear;
+}
+
+.up-next {
+  color: #888;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.up-next-label {
+  margin-right: 8px;
+}
+
+.up-next-exercise {
+  color: #aaa;
+  font-weight: 500;
+}
+
+/* Complete Screen */
+.complete-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.complete-icon {
+  font-size: 5rem;
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.15);
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.complete-screen h2 {
+  font-size: 2rem;
+  margin: 0 0 12px 0;
+  color: #fff;
+}
+
+.complete-screen p {
+  color: #888;
+  margin: 0 0 40px 0;
+  font-size: 1.1rem;
+}
+
+.complete-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 300px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .app {
+    padding: 16px;
+  }
+
+  .app-title {
+    font-size: 2rem;
+  }
+
+  .timer-display {
+    font-size: 4rem;
+  }
+
+  .exercise-name {
+    font-size: 1.4rem;
+  }
+
+  .workout-card {
+    padding: 20px;
+  }
+
+  .primary-button,
+  .secondary-button {
+    padding: 14px 24px;
+    font-size: 1rem;
+  }
+
+  .start-button {
+    padding: 16px 36px;
+    font-size: 1.1rem;
+  }
+}
